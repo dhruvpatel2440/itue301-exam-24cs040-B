@@ -1,0 +1,19 @@
+{
+  "name": "medislot-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost --port 5173 --strictPort",
+    "build": "vite build",
+    "build:eager": "node scripts/build-eager.js",
+    "preview": "vite preview --host localhost --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router-dom": "7.18.2",
+    "@fontsource/manrope": "5.2.8"
+  },
+  "devDependencies": { "vite": "8.4.1", "@vitejs/plugin-react": "6.3.1" }
+}
