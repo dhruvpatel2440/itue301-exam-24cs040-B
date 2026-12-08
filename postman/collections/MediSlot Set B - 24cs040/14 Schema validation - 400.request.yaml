@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Validation demo",
+      "email": "invalid-phone@medislot.test",
+      "phone": "12",
+      "password": "MediSlot@123"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Schema rejects short phone', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 14000

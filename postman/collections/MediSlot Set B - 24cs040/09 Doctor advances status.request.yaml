@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments/{{appointmentId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "checked-in"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{doctorToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('One step forward succeeds', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

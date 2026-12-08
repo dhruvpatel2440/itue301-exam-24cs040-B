@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 09286b10-042f-4011-8fe7-a07eecba41ce
+
+localResources:
+  collections:
+    - ../MediSlot.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/MediSlot Set B - 24cs040: 0f66eaff-0612-44cd-9d3b-1243f2afe761

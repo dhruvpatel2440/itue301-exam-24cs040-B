@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments/my"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Own appointments load', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 6000

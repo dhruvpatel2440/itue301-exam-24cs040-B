@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/doctors/{{doctorId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "isAvailable": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{doctorToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Doctor updated, cache cleared', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 11000

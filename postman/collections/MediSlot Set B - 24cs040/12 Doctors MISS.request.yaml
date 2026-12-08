@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/doctors"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Doctors load', () => pm.response.to.have.status(200));
+      console.log('X-Cache:', pm.response.headers.get('X-Cache'), 'Time:', pm.response.responseTime, 'ms');
+      pm.test('Cache MISS', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('MISS'));
+    language: text/javascript
+order: 12000

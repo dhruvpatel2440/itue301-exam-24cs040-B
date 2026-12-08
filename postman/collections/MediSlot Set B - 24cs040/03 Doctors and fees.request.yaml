@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/doctors"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Doctors load', () => pm.response.to.have.status(200));
+      console.log('X-Cache:', pm.response.headers.get('X-Cache'), 'Time:', pm.response.responseTime, 'ms');
+      const doctor = pm.response.json().doctors.find(d => d.isAvailable);
+      pm.collectionVariables.set('doctorId', doctor._id);
+    language: text/javascript
+order: 3000

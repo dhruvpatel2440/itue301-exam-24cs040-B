@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "doctorId": "{{doctorId}}",
+      "date": "{{appointmentDate}}",
+      "timeSlot": "12:30",
+      "visitType": "video"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Double booking blocked', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 5000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/appointments/{{appointmentId}}/cancel"
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    token: "{{patientToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Cancellation succeeds', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000
